@@ -16,7 +16,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     concurrency: publish-slides
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,7 +28,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            latexmk texlive-xetex texlive-lang-cyrillic \
+            latexmk texlive-xetex texlive-lang-cyrillic texlive-fonts-recommended \
             fonts-liberation fonts-dejavu-core
 
       - name: Build PDF
