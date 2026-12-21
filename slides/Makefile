@@ -1,14 +1,12 @@
-SOURCE ?= slides.tex
-OUTPUT_FLAGS := -outdir=build $(if $(NAME),-jobname="$(NAME)")
-LATEXMK_FLAGS := -xelatex -interaction=nonstopmode -halt-on-error -file-line-error -synctex=1 $(OUTPUT_FLAGS)
+NAME := slides
 
 .PHONY: all watch clean
 
 all:
-	latexmk $(LATEXMK_FLAGS) "$(SOURCE)"
+	latexmk -jobname="$(NAME)" slides.tex
 
 watch:
-	latexmk $(LATEXMK_FLAGS) -pvc -view=none "$(SOURCE)"
+	latexmk -jobname="$(NAME)" -pvc -view=none slides.tex
 
 clean:
-	latexmk -C $(OUTPUT_FLAGS) "$(SOURCE)"
+	rm -rf build
