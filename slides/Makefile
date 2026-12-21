@@ -9,4 +9,4 @@ watch:
 	latexmk -jobname="$(NAME)" -pvc -view=none slides.tex
 
 clean:
-	rm -rf build
+	latexmk -C -jobname="$(NAME)" slides.tex
