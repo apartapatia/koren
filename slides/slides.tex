@@ -1,18 +1,35 @@
-\documentclass[aspectratio=169]{beamer}
+\documentclass[aspectratio=169,12pt,t]{beamer}
 
 \usepackage{polyglossia}
 \setdefaultlanguage{russian}
-\setsansfont{DejaVu Sans}
+\setsansfont{Liberation Sans}
 \setmonofont{DejaVu Sans Mono}
+\setbeamersize{text margin left=7mm,text margin right=7mm}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=black}
+\setbeamerfont{frametitle}{size=\Large,series=\mdseries}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\(\circ\)}
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \hfill{\tiny\color{black!70}\insertframenumber/\inserttotalframenumber}%
+  \hspace{4mm}\vspace{4mm}%
+}
 
 \title{Разработка системы автоматического анализа первопричин инцидентов в микросервисной архитектуре на основе графа зависимостей}
 \author{Денис Раупов}
 \institute{Университет ИТМО}
-\date{2027}
+\date{Санкт-Петербург, 2027}
 
 \begin{document}
-\begin{frame}[plain]
-  \titlepage
+\begin{frame}
+  \centering
+  \vspace*{12mm}
+  {\LARGE\inserttitle\par}
+  \vfill
+  {\normalsize Студент: \insertauthor\par}
+  \vspace{5mm}
+  {\small\insertinstitute\par\insertdate\par}
+  \vspace*{6mm}
 \end{frame}
 \end{document}
