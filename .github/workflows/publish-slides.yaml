@@ -1,0 +1,41 @@
+name: Publish slides to Yandex Disk
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'slides/**'
+      - '.github/scripts/upload-slides.sh'
+      - '.github/workflows/publish-slides.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    concurrency: publish-slides
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+
+      - name: Install LaTeX and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            latexmk texlive-xetex texlive-lang-cyrillic \
+            fonts-liberation fonts-dejavu-core
+
+      - name: Build PDF
+        run: make -C slides
+
+      - name: Upload PDF to Yandex Disk
+        env:
+          YANDEX_DISK_TOKEN: ${{ secrets.YANDEX_DISK_TOKEN }}
+          YANDEX_DISK_PATH: ${{ vars.YANDEX_DISK_PATH }}
+        run: bash .github/scripts/upload-slides.sh
