@@ -1,5 +1,5 @@
 {
-  description = "Development environment for koren, a microservice root cause analysis project";
+  description = "development environment for koren, a microservice root cause analysis project";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
@@ -10,11 +10,12 @@
         inherit system;
         config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "corefonts";
       };
-      docs = import ./nix/docs.nix { inherit pkgs; };
     in {
       devShells.${system} = {
-        inherit docs;
-        default = docs;
+        default = pkgs.callPackage ./nix/devShell.nix {};
+        docs = import ./nix/docs.nix { inherit pkgs; };
       };
+
+      packages.${system}.default = pkgs.callPackage ./nix/package.nix {};
     };
 }
