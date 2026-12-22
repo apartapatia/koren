@@ -14,6 +14,7 @@
       devShells.${system} = {
         default = pkgs.callPackage ./nix/devShell.nix {};
         docs = import ./nix/docs.nix { inherit pkgs; };
+        infra = import ./nix/infra.nix { inherit pkgs; };
       };
 
       packages.${system}.default = pkgs.callPackage ./nix/package.nix {};
