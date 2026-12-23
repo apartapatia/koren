@@ -2,7 +2,8 @@
 
 let
   tex = pkgs.texliveSmall.withPackages (ps: with ps; [
-    latexmk collection-xetex collection-langcyrillic
+    latexmk chktex latexindent
+    collection-luatex collection-langcyrillic
     biblatex biblatex-gost biber algorithms algorithmicx
     chngcntr csquotes enumitem floatrow titlesec totcount ulem
   ]);
