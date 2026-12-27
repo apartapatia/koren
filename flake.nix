@@ -6,6 +6,7 @@
   outputs = { nixpkgs, ... }:
     let
       system = "x86_64-linux";
+      koren = pkgs.callPackage ./nix/package.nix {};
       pkgs = import nixpkgs {
         inherit system;
         config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "corefonts";
@@ -17,6 +18,10 @@
         infra = import ./nix/infra.nix { inherit pkgs; };
       };
 
-      packages.${system}.default = pkgs.callPackage ./nix/package.nix {};
+      packages.${system}.default = koren;
+      checks.${system}.koren = pkgs.runCommand "koren-smoke" {} ''
+        ${koren}/bin/koren > "$out"
+        grep -Fx 'Hello Koren Project!' "$out"
+      '';
     };
 }
