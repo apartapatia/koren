@@ -1,5 +1,4 @@
-{ pkgs }:
-
+{pkgs}:
 pkgs.mkShellNoCC {
-  packages = with pkgs; [ ansible openssh gnumake ];
+  packages = with pkgs; [ansible openssh gnumake];
 }

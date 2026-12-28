@@ -1,5 +1,8 @@
-{ mkShell, go, gopls }:
-
+{
+  mkShell,
+  go,
+  gopls,
+}:
 mkShell {
-  packages = [ go gopls ];
+  packages = [go gopls];
 }
